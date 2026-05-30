@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>MilhasBarato ✈️ Compre Barato com Milhas</title>
+  <!-- Fontes modernas do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 para ícones modernos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafc;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navegação */
+    .navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #0f3b5e;
+      letter-spacing: -0.5px;
+    }
+
+    .logo i {
+      color: #2563eb;
+      font-size: 2.2rem;
+      filter: drop-shadow(0 4px 6px rgba(37, 99, 235, 0.25));
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #334155;
+      font-size: 1rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    .btn-header {
+      background: #2563eb;
+      color: white !important;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .btn-header:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 22px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 0 50px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 400px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0b2b44;
+      margin-bottom: 20px;
+      letter-spacing: -0.8px;
+    }
+
+    .hero-text .highlight {
+      color: #2563eb;
+      background: linear-gradient(120deg, #dbeafe 0%, #dbeafe 40%);
+      background-position: 0 75%;
+      background-repeat: no-repeat;
+      background-size: 100% 18px;
+      display: inline-block;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #475569;
+      margin: 24px 0 32px;
+      max-width: 500px;
+      font-weight: 400;
+    }
+
+    .cta-button {
+      background: #0f3b5e;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 16px 38px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #1e4b6c 0%, #0b2b44 100%);
+      box-shadow: 0 14px 28px rgba(15, 59, 94, 0.25);
+      transition: all 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .cta-button i {
+      font-size: 1.2rem;
+      transition: transform 0.2s;
+    }
+
+    .cta-button:hover {
+      background: linear-gradient(135deg, #256594 0%, #0e3753 100%);
+      box-shadow: 0 20px 32px rgba(15, 59, 94, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .cta-button:hover i {
+      transform: translateX(4px);
+    }
+
+    .hero-images {
+      flex: 1 1 450px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .img-card {
+      border-radius: 32px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .img-card:hover {
+      transform: scale(1.02);
+    }
+
+    .img-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    /* Dicas Section */
+    .dicas-section {
+      margin: 70px 0 80px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: #0f3b5e;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #475569;
+      font-size: 1.1rem;
+      margin-bottom: 50px;
+    }
+
+    .dicas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .dica-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.03);
+      transition: all 0.25s;
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .dica-card:hover {
+      box-shadow: 0 24px 40px rgba(37, 99, 235, 0.08);
+      transform: translateY(-5px);
+      border-color: #e0e7ff;
+    }
+
+    .icon-circle {
+      background: #eff6ff;
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      font-size: 1.7rem;
+      margin-bottom: 22px;
+    }
+
+    .dica-card h3 {
+      font-weight: 650;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .dica-card p {
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      background: #f1f5f9;
+      padding: 40px 0;
+      border-radius: 40px 40px 0 0;
+      margin-top: 20px;
+      color: #334155;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer .logo {
+      font-size: 1.5rem;
+    }
+
+    .social i {
+      font-size: 1.4rem;
+      margin-left: 18px;
+      color: #475569;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .social i:hover {
+      color: #2563eb;
+    }
+
+    @media (max-width: 700px) {
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      .nav-container {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .hero-images {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <i class="fas fa-plane-departure"></i> 
+        <span>MilhasBarato</span>
+      </div>
+      <div class="nav-links">
+        <a href="#"><i class="fas fa-home"></i> Início</a>
+        <a href="#"><i class="fas fa-star"></i> Ofertas</a>
+        <a href="#"><i class="fas fa-gem"></i> Clube</a>
+        <a href="#" class="btn-header"><i class="fas fa-user"></i> Entrar</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Seção principal com imagens de pessoas no aeroporto -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>
+          Compre <span class="highlight">barato</span><br> com milhas
+        </h1>
+        <p>
+          Transforme seus pontos em passagens dos sonhos. Viaje mais gastando menos com as estratégias certas.
+        </p>
+        <a href="#" class="cta-button">
+          Quero economizar agora <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="hero-images">
+        <!-- Imagens de pessoas no aeroporto (unsplash gratuito, estilo real) -->
+        <div class="img-card">
+          <img src="https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?q=80&w=1470&auto=format&fit=crop" alt="Mulher sorrindo no aeroporto com mala">
+        </div>
+        <div class="img-card">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109bb05?q=80&w=1474&auto=format&fit=crop" alt="Pessoas caminhando no terminal do aeroporto">
+        </div>
+        <div class="img-card">
+          <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?q=80&w=1470&auto=format&fit=crop" alt="Homem feliz no aeroporto olhando painel de voos">
+        </div>
+        <div class="img-card">
+          <img src="https://images.unsplash.com/photo-1542296332-2e4473faf563?q=80&w=1470&auto=format&fit=crop" alt="Viajante com bagagem no saguão do aeroporto">
+        </div>
+      </div>
+    </section>
+
+    <!-- Dicas sobre milhas -->
+    <section class="dicas-section">
+      <h2 class="section-title">Pequenas dicas, grandes economias</h2>
+      <p class="subtitle">Aproveite ao máximo suas milhas com estratégias simples</p>
+      
+      <div class="dicas-grid">
+        <div class="dica-card">
+          <div class="icon-circle"><i class="fas fa-calendar-alt"></i></div>
+          <h3>Antecedência inteligente</h3>
+          <p>Resgate passagens com 3 a 6 meses de antecedência. As tarifas em milhas costumam ser menores e há mais disponibilidade.</p>
+        </div>
+        <div class="dica-card">
+          <div class="icon-circle"><i class="fas fa-exchange-alt"></i></div>
+          <h3>Transferência bonificada</h3>
+          <p>Fique de olho nas promoções de transferência de pontos do cartão para companhias aéreas, que chegam a oferecer até 100% de bônus.</p>
+        </div>
+        <div class="dica-card">
+          <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Destinos com baixa demanda</h3>
+          <p>Viaje em baixa temporada ou para aeroportos alternativos. O custo em milhas pode cair pela metade.</p>
+        </div>
+        <div class="dica-card">
+          <div class="icon-circle"><i class="fas fa-credit-card"></i></div>
+          <h3>Acúmulo acelerado</h3>
+          <p>Concentre gastos no cartão de crédito certo e participe de programas de fidelidade que multiplicam pontos.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="logo">
+        <i class="fas fa-plane"></i> MilhasBarato
+      </div>
+      <div>
+        <p style="font-size: 0.9rem;">© 2025 MilhasBarato • Viaje com inteligência</p>
+      </div>
+      <div class="social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+```
